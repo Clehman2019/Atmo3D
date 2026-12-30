@@ -20,7 +20,6 @@ PRESSURE_UNITS = {
     "u": "m s**-1",
     "v": "m s**-1",
     "gh": "gpm",
-    "r": "%",
     "wz": "m s**-1",
 }
 
@@ -30,7 +29,6 @@ BOUNDARY_FIELDS = {
     "u10": ("m s**-1", "heightAboveGround", 10),
     "v10": ("m s**-1", "heightAboveGround", 10),
     "t2m": ("K", "heightAboveGround", 2),
-    "r2": ("%", "heightAboveGround", 2),
     "sp": ("Pa", "surface", 0),
     "orog": ("m", "surface", 0),
     "t": ("K", "tropopause", 0),

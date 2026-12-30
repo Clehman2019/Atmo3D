@@ -57,3 +57,16 @@ def test_surface_wind():
 
 def test_invalid_boundary():
     assert select_boundary_field("TMP", "850 mb") is False
+
+
+
+
+
+
+##remove rh
+def test_excluded_pressure_humidity():
+    assert select_pressure_field("RH", "850 mb") is False
+
+
+def test_excluded_boundary_humidity():
+    assert select_boundary_field("RH", "2 m above ground") is False

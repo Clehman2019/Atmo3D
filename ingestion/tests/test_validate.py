@@ -492,7 +492,6 @@ def synthetic_forecast(
             "u": "m s**-1",
             "v": "m s**-1",
             "gh": "gpm",
-            "r": "%",
             "wz": "m s**-1",
         }.items()
     }
@@ -512,7 +511,7 @@ def synthetic_forecast(
         ),
         (
             "heightAboveGround", 2, "m",
-            {"t2m": "K", "r2": "%"}
+            {"t2m": "K"}
         ),
         (
             "surface", 0, "1",
@@ -605,10 +604,13 @@ def test_valid_complete_forecast(synthetic_forecast):
     )
 
     assert set(result["pressure"]) == {
-        "t", "u", "v", "gh", "r", "wz"
+        "t", "u", "v", "gh", "wz"
     }
 
-    assert len(result["boundary"]) == 11
+    assert set(result["boundary"]) == {
+        "u10", "v10", "t2m", "sp", "orog",
+        "t", "u", "v", "gh", "trpp"
+    }
 
     assert all(
         count == 0
@@ -687,4 +689,3 @@ def test_close_datasets_when_second_file_fails(monkeypatch):
         )
 
     first.close.assert_called_once()
-    
