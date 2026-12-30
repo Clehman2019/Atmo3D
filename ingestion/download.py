@@ -22,15 +22,23 @@ PRESSURE_VARIABLES = {
     "RH",
     "UGRD",
     "VGRD",
-    "DZDT "
+    "DZDT"
 }
 
 # Surface and tropopause configuration
 BOUNDARY_FIELDS = {
     ("PRES", "surface"),
     ("HGT", "surface"),
+    ("TMP", "2 m above ground"),
+    ("RH", "2 m above ground"),
+    ("UGRD", "10 m above ground"),
+    ("VGRD", "10 m above ground"),
+
     ("PRES", "tropopause"),
-    ("HGT", "tropopause")
+    ("HGT", "tropopause"),
+    ("TMP", "tropopause"),
+    ("UGRD", "tropopause"),
+    ("VGRD", "tropopause")
 }
 
 
