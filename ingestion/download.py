@@ -19,7 +19,6 @@ MAX_PRESSURE = 1000
 PRESSURE_VARIABLES = {
     "TMP",
     "HGT",
-    "RH",
     "UGRD",
     "VGRD",
     "DZDT"
@@ -30,7 +29,6 @@ BOUNDARY_FIELDS = {
     ("PRES", "surface"),
     ("HGT", "surface"),
     ("TMP", "2 m above ground"),
-    ("RH", "2 m above ground"),
     ("UGRD", "10 m above ground"),
     ("VGRD", "10 m above ground"),
 

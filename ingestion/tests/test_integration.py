@@ -39,7 +39,7 @@ def test_decode_and_validate_real_rrfs():
     )
 
     # Verify the number of validated variables.
-    assert len(result["pressure"]) == 6
-    assert len(result["boundary"]) == 11
+    assert len(result["pressure"]) == 5
+    assert len(result["boundary"]) == 10
 
     print("Missing-value counts:", result)
