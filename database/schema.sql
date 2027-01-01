@@ -17,7 +17,7 @@ CREATE TABLE pressure_data (
     height BYTEA NOT NULL,
     u BYTEA NOT NULL,
     v BYTEA NOT NULL,
-    wz BYTEA NOT NULL,
+    wz BYTEA NOT NULL, 
 
     PRIMARY KEY (step, pressure_hpa),
 
