@@ -136,26 +136,51 @@ def download_grib(url, output_path, select_field):
     print(f"Download complete: {output_path}")
 
 
-def main():
+def download_forecast(date, cycle, forecast_hour, output_dir):
+    """Download both GRIB2 products for one forecast hour."""
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    forecast = f"{forecast_hour:03d}"
+
+    model_url = (
+        f"{BASE_URL}/rrfs.{date}/{cycle}"
+    )
 
     pressure_filename = (
-        f"rrfs.t{CYCLE}z.prslev.3km.f{FORECAST_HOUR}.conus.grib2"
+        f"rrfs.t{cycle}z.prslev.3km.f{forecast}.conus.grib2"
     )
 
     boundary_filename = (
-        f"rrfs.t{CYCLE}z.2dfld.3km.f{FORECAST_HOUR}.conus.grib2"
+        f"rrfs.t{cycle}z.2dfld.3km.f{forecast}.conus.grib2"
     )
 
+    pressure_path = output_dir / "rrfs_pressure.grib2"
+    boundary_path = output_dir / "rrfs_boundary.grib2"
+
     download_grib(
-        f"{MODEL_URL}/{pressure_filename}",
-        OUTPUT_DIR / "rrfs_pressure.grib2",
+        f"{model_url}/{pressure_filename}",
+        pressure_path,
         select_pressure_field
     )
 
     download_grib(
-        f"{MODEL_URL}/{boundary_filename}",
-        OUTPUT_DIR / "rrfs_boundary.grib2",
+        f"{model_url}/{boundary_filename}",
+        boundary_path,
         select_boundary_field
+    )
+
+    return pressure_path, boundary_path
+
+
+def main():
+
+    download_forecast(
+        DATE,
+        CYCLE,
+        int(FORECAST_HOUR),
+        OUTPUT_DIR
     )
 
 
